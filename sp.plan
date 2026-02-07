@@ -1,0 +1,118 @@
+# Full-Stack Todo Web Application (Spec-Driven Implementation Plan)
+
+## Implementation strategy:
+- Build the system in 3 major specs, each independently designed and implemented
+- Each spec will have:
+  - sp.constitution.md
+  - sp.specify.md
+  - sp.plan.md
+
+## Phases:
+
+### Phase 1 — Backend Core API & Database
+- Setup FastAPI project structure
+- Setup SQLModel and connect to Neon PostgreSQL
+- Design database schema (users, tasks)
+- Implement migrations or schema creation
+- Implement task CRUD endpoints:
+  - Create task
+  - List tasks
+  - Get task
+  - Update task
+  - Delete task
+  - Toggle completion
+- Enforce task ownership using user_id (temporary trust)
+- Return consistent JSON responses
+- Implement proper error handling
+
+**Deliverable:**
+- Fully working backend API with persistent storage
+- All endpoints tested via HTTP client
+- Data persists in database
+
+---
+
+### Phase 2 — Authentication & Security Layer
+- Configure Better Auth in Next.js
+- Enable JWT plugin
+- Setup shared JWT secret
+- Implement FastAPI JWT verification middleware
+- Extract user identity from token
+- Remove trust in client-provided user_id
+- Update all endpoints to use authenticated user from token
+- Enforce:
+  - 401 if no token
+  - 403/404 if accessing other user's data
+
+**Deliverable:**
+- Fully secured backend
+- Stateless JWT-based auth
+- No endpoint accessible without token
+- Cross-user access impossible
+
+---
+
+### Phase 3 — Frontend Application
+- Setup Next.js App Router project
+- Build UI:
+  - Login / Signup pages
+  - Task list page
+  - Create / edit task form
+- Implement API client layer
+- Attach JWT token to every request
+- Handle loading, error, and empty states
+- Make UI responsive
+**Deliverable:**
+- Complete usable web app
+- Multi-user support
+
+
+## Quality gates (must pass before completion):
+- All endpoints secured
+- All task operations scoped to user
+- No plaintext passwords
+- No hardcoded secrets
+- No cross-user data leaks
+- All core flows tested manually:
+  - Signup
+  - Signin
+  - Create task
+  - List tasks
+  - Update task
+  - Delete task
+  - Logout
+  - Login as different user → no data leak
+
+---
+
+## Status: ✅ ALL PHASES COMPLETED
+
+All three phases of the full-stack todo application have been successfully implemented:
+
+1. **Phase 1 (Backend Core API & Database)** - ✅ COMPLETED
+   - FastAPI project structure implemented
+   - SQLModel with database connection configured
+   - Database schema designed and implemented
+   - Task CRUD endpoints created
+   - Consistent JSON responses and error handling implemented
+
+2. **Phase 2 (Authentication & Security Layer)** - ✅ COMPLETED
+   - Better Auth configured in Next.js
+   - JWT plugin enabled with shared secret
+   - FastAPI JWT verification middleware implemented
+   - All endpoints secured with authentication
+   - User data isolation enforced
+
+3. **Phase 3 (Frontend Application)** - ✅ COMPLETED
+   - Next.js App Router project setup
+   - Login/Signup pages created
+   - Task management dashboard implemented
+   - API client with JWT token attachment
+   - Responsive UI with loading/error/empty states
+
+The full-stack todo application is now complete and fully functional with secure authentication, proper data isolation, and a responsive user interface.
+
+## Organization:
+- All specification documents have been organized into the `specs` directory
+- Each specification (spec1, spec2, spec3) has its own subdirectory with constitution, specification, and plan documents
+- Implementation details are documented in the root directory files
